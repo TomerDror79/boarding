@@ -37,6 +37,8 @@ a{color:var(--seaD)}
 <style>
 .top{background:var(--sea);color:#fff;padding:28px max(5vw,16px) 120px;position:relative;overflow:hidden}
 .top h1{font-size:clamp(32px,5vw,50px)}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:clamp(56px,8vw,72px);height:auto;border-radius:22%;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);flex:none}
 .top .tag{font-family:"Secular One",Rubik,sans-serif;font-size:clamp(18px,2.4vw,22px);color:#ffe1d8;margin-top:4px}
 .top p{margin:6px 0 0;opacity:.9;max-width:60ch}
 .top svg{position:absolute;inset-inline-start:0;bottom:0;width:min(560px,70%);height:150px;opacity:.55;pointer-events:none}
@@ -45,12 +47,36 @@ a{color:var(--seaD)}
 <header class="top">
   <svg viewBox="0 0 560 150" aria-hidden="true"><path d="M10 140 C 150 130, 260 40, 540 20" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/><g transform="translate(528 22) rotate(-12)"><path d="M0 0 l-22 -6 l-4 2 l14 6 l-10 4 l-6 -3 l-3 1 l6 6 l20 -6z" fill="#fff"/></g><circle cx="80" cy="128" r="26" fill="#ff5b3a" opacity=".85"/></svg>
   <div class="wrap">
-    <h1>בורדינג</h1>
+    <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"> <defs> <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#13c2bd"/><stop offset=".55" stop-color="#0b8a8f"/><stop offset="1" stop-color="#05545a"/> </linearGradient> <radialGradient id="lg-sun" cx=".5" cy=".5" r=".5"> <stop offset="0" stop-color="#ffb08f"/><stop offset=".6" stop-color="#ff5b3a"/><stop offset="1" stop-color="#ff5b3a" stop-opacity="0"/> </radialGradient> <filter id="lg-sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter> <mask id="lg-notch"> <rect x="-200" y="-120" width="400" height="240" fill="#fff"/> <circle cx="62" cy="-88" r="17" fill="#000"/><circle cx="62" cy="88" r="17" fill="#000"/> </mask> <path id="lg-plane" d="M0,-48 C6,-48 8,-40 8,-30 L8,-8 L46,14 L46,24 L8,12 L8,32 L20,42 L20,50 L0,44 L-20,50 L-20,42 L-8,32 L-8,12 L-46,24 L-46,14 L-8,-8 L-8,-30 C-8,-40 -6,-48 0,-48 Z"/> </defs> <rect width="512" height="512" fill="url(#lg-bg)"/> <circle cx="390" cy="125" r="140" fill="url(#lg-sun)" opacity=".55"/> <circle cx="390" cy="125" r="72" fill="#ff6a45"/><circle cx="372" cy="108" r="40" fill="#ff8c66" opacity=".6"/> <path d="M40 430 C 150 380, 230 420, 330 380 S 470 330, 520 340" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/> <g transform="translate(256 270) rotate(-14)"> <rect x="-160" y="-78" width="320" height="176" rx="26" fill="#022f33" opacity=".45" filter="url(#lg-sh)"/> <g mask="url(#lg-notch)"> <rect x="-160" y="-88" width="320" height="176" rx="26" fill="#fff"/> <path d="M62 -88 H134 A26 26 0 0 1 160 -62 V62 A26 26 0 0 1 134 88 H62 Z" fill="#ff5b3a"/> </g> <line x1="62" y1="-66" x2="62" y2="66" stroke="#0b8a8f" stroke-opacity=".35" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round"/> <use href="#lg-plane" transform="translate(-58 -8) rotate(60) scale(1.15)" fill="#0b8a8f"/> <rect x="-128" y="50" width="70" height="10" rx="5" fill="#0b8a8f" opacity=".3"/> <rect x="-46" y="50" width="44" height="10" rx="5" fill="#0b8a8f" opacity=".3"/> <g fill="#fff"> <rect x="84" y="-50" width="6" height="100" rx="2"/><rect x="96" y="-50" width="3" height="100" rx="1.5"/> <rect x="105" y="-50" width="8" height="100" rx="2"/><rect x="119" y="-50" width="3" height="100" rx="1.5"/> <rect x="128" y="-50" width="5" height="100" rx="2"/> </g> </g> </svg> <h1>בורדינג</h1></div>
     <div class="tag">האפליקציה שסוגרת לך הכל!</div>
     <p>מגדירים מה רוצים, והסורק מתאים יעדים בארץ ובעולם לטיסות. לכל יעד יש קישורים מוכנים לחיפוש טיסות ולינה לפי התאריכים והנוסעים שלך.</p>
   </div>
 </header>
 
+<style>
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ticket,.res{position:relative;z-index:1}
+body,.top{transition:background .6s}
+body.t-ski{--bg:light-dark(#e8f3fb,#0b1a2a);--sea:#2f78b7;--seaD:light-dark(#1f5f98,#6fb4ee);--chip:light-dark(#e3f0fb,#16304a)}
+body.t-ski .top{background:linear-gradient(160deg,#1f5f98,#5aa6dc 70%,#a9d6f5)}
+body.t-beach{--bg:light-dark(#fbefd9,#1a1610);--sea:#0aa3b5;--seaD:light-dark(#08808e,#3fd0e0);--chip:light-dark(#fff4dc,#2a2418)}
+body.t-beach .top{background:linear-gradient(180deg,#0aa3b5,#29c2c9 60%,#f3c98b)}
+body.t-xmas{--bg:light-dark(#f7efe6,#1a0f10);--sea:#b3202a;--seaD:light-dark(#8f1820,#ff7b7b);--chip:light-dark(#fbe9e6,#331a1c)}
+body.t-xmas .top{background:linear-gradient(160deg,#8f1820,#b3202a 55%,#1f6b3a)}
+.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(120,170,220,.8);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),105vh)}}
+.sunfx{position:absolute;top:110px;left:-60px;width:220px;height:220px;opacity:.9}
+.sunfx g{transform-origin:110px 110px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.waves{position:absolute;bottom:0;left:0;width:200%;height:120px;animation:drift 14s linear infinite;opacity:.55}
+@keyframes drift{to{transform:translateX(50%)}}
+.santa{position:fixed;left:12px;bottom:10px;width:clamp(84px,12vw,130px);z-index:20;pointer-events:none;animation:pop .6s ease-out}
+.santa .arm{transform-origin:118px 96px;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-22deg)}}
+@keyframes pop{from{transform:translateY(120%)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
+</style>
+<div id="fx" aria-hidden="true"></div>
 <style>
 .ticket{max-width:1240px;margin:-96px auto 0;padding:0 max(5vw,16px);position:relative}
 .pass{background:var(--card);border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);display:grid;grid-template-columns:minmax(0,1fr) 230px;overflow:hidden}
@@ -171,7 +197,7 @@ dialog::backdrop{background:rgba(5,20,25,.55)}
 
 <script>
 {
-const TYPES={beach:"חוף וים",city:"עיר",nature:"טבע",food:"אוכל",culture:"תרבות והיסטוריה",romantic:"רומנטי",family:"משפחות וילדים",adventure:"הרפתקאות",shopping:"שופינג",ski:"סקי"};
+const TYPES={beach:"חוף וים",city:"עיר",nature:"טבע",food:"אוכל",culture:"תרבות והיסטוריה",romantic:"רומנטי",family:"משפחות וילדים",adventure:"הרפתקאות",shopping:"שופינג",ski:"סקי",christmas:"חג המולד"};
 // id, he, en(search), iata, country, scope, hours, direct, tags, months, cost, flight ₪ est, night ₪ est(room), kids-friendly
 const RAW=`eilat|אילת|Eilat|ETM|ישראל|il|1|1|beach,family,adventure|10-5|2|450|750|1
 galil|גליל עליון|Upper Galilee||ישראל|il|2.5|1|nature,romantic,food,family|3-11|2|0|900|1
@@ -195,18 +221,18 @@ naples|נאפולי וחוף אמלפי|Amalfi Coast|NAP|איטליה|abroad|3.5
 barcelona|ברצלונה|Barcelona|BCN|ספרד|abroad|4.5|1|city,beach,food,culture|4-10|2|1300|750|1
 madrid|מדריד|Madrid|MAD|ספרד|abroad|5|1|city,culture,food,shopping|3-6,9-11|2|1400|650|1
 lisbon|ליסבון|Lisbon|LIS|פורטוגל|abroad|5.5|1|city,food,beach,culture|3-10|2|1500|650|1
-paris|פריז|Paris|CDG|צרפת|abroad|4.8|1|city,culture,romantic,food,shopping|all|3|1400|950|1
+paris|פריז|Paris|CDG|צרפת|abroad|4.8|1|city,culture,romantic,food,shopping,christmas|all|3|1400|950|1
 nice|ניס והריביירה|Nice|NCE|צרפת|abroad|4.3|1|beach,romantic,food|5-10|3|1400|900|0
-london|לונדון|London|LHR|בריטניה|abroad|5.3|1|city,culture,shopping|all|3|1500|1000|1
+london|לונדון|London|LHR|בריטניה|abroad|5.3|1|city,culture,shopping,christmas|all|3|1500|1000|1
 amsterdam|אמסטרדם|Amsterdam|AMS|הולנד|abroad|4.8|1|city,culture|4-9|3|1400|900|1
-prague|פראג|Prague|PRG|צ׳כיה|abroad|4|1|city,culture,food,romantic|all|1|1000|500|1
-budapest|בודפשט|Budapest|BUD|הונגריה|abroad|3.3|1|city,culture,food|all|1|900|450|1
-vienna|וינה|Vienna|VIE|אוסטריה|abroad|3.7|1|city,culture,food|all|2|1100|700|1
-berlin|ברלין|Berlin|BER|גרמניה|abroad|4.3|1|city,culture,food|4-10|2|1100|650|0
+prague|פראג|Prague|PRG|צ׳כיה|abroad|4|1|city,culture,food,romantic,christmas|all|1|1000|500|1
+budapest|בודפשט|Budapest|BUD|הונגריה|abroad|3.3|1|city,culture,food,christmas|all|1|900|450|1
+vienna|וינה|Vienna|VIE|אוסטריה|abroad|3.7|1|city,culture,food,christmas|all|2|1100|700|1
+berlin|ברלין|Berlin|BER|גרמניה|abroad|4.3|1|city,culture,food,christmas|4-10|2|1100|650|0
 batumi|בטומי|Batumi|BUS|גאורגיה|abroad|2.5|1|beach,family,food|6-9|1|1000|400|1
 tbilisi|טביליסי|Tbilisi|TBS|גאורגיה|abroad|2.7|1|nature,food,adventure,city|4-10|1|1000|400|1
 bansko|בנסקו (סקי)|Bansko|SOF|בולגריה|abroad|2.5|1|ski,family|12-3|1|1000|550|1
-alps|האלפים הצרפתיים (סקי)|French Alps|GVA|צרפת|abroad|4.5|1|ski,nature,romantic|12-4|3|1400|1300|1
+alps|האלפים הצרפתיים (סקי)|French Alps|GVA|צרפת|abroad|4.5|1|ski,nature,romantic,christmas|12-4|3|1400|1300|1
 dubrovnik|דוברובניק|Dubrovnik|DBV|קרואטיה|abroad|3|1|beach,culture,romantic|5-10|2|1200|800|0
 tivat|מונטנגרו|Kotor|TIV|מונטנגרו|abroad|3|1|beach,nature,romantic|5-10|1|1100|550|1
 marrakech|מרקש|Marrakech|RAK|מרוקו|abroad|5.5|1|culture,food,adventure,shopping|3-5,9-11|2|1600|500|1
@@ -217,7 +243,7 @@ seychelles|סיישל|Seychelles|SEZ|סיישל|abroad|6|1|beach,romantic,nature
 bangkok|בנגקוק|Bangkok|BKK|תאילנד|abroad|11|1|city,food,culture,shopping|11-3|2|3200|400|1
 phuket|פוקט|Phuket|HKT|תאילנד|abroad|12|0|beach,family,adventure|11-4|2|3600|500|1
 tokyo|טוקיו|Tokyo|HND|יפן|abroad|13|0|city,culture,food|3-5,10-11|3|4200|900|1
-nyc|ניו יורק|New York|JFK|ארה״ב|abroad|11.5|1|city,shopping,culture,food|all|3|3500|1300|1`;
+nyc|ניו יורק|New York|JFK|ארה״ב|abroad|11.5|1|city,shopping,culture,food,christmas|all|3|3500|1300|1`;
 const D=RAW.trim().split("\n").map(l=>{const a=l.split("|");return{id:a[0],he:a[1],en:a[2],iata:a[3],cty:a[4],scope:a[5],hours:+a[6],direct:a[7]==="1",tags:a[8].split(","),months:a[9],cost:+a[10],fl:+a[11],night:+a[12],kids:a[13]==="1"}});
 const MN=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
 const $=id=>document.getElementById(id);
@@ -268,6 +294,7 @@ function scoreAll(p){
     const why=[];let s=0;
     if(p.types.length){const hit=p.types.filter(k=>x.tags.includes(k));s+=50*hit.length/p.types.length;if(hit.length)why.push("מתאים ל: "+hit.map(k=>TYPES[k]).join(", "));else why.push({neg:"לא מתאים לסוג החופשה שבחרת"})}else s+=30;
     if(inSeason(x.months,t.m)){s+=25;why.push(`עונה טובה ב${MN[t.m-1]}`)}else{s+=3;why.push({neg:`${MN[t.m-1]} לא העונה המומלצת`})}
+    if(p.types.includes("christmas")&&x.tags.includes("christmas")){if(t.m===11||t.m===12){s+=5;why.push("שווקי חג המולד פתוחים בתאריכים שלך")}else{s-=10;why.push({neg:"שווקי חג המולד פועלים בעיקר בסוף נובמבר ובדצמבר"})}}
     const est=estimate(x,p,t);
     if(p.budget){if(est<=p.budget){s+=15;why.push("בתוך התקציב (הערכה)")}else if(est<=p.budget*1.25){s+=5;why.push({neg:"מעט מעל התקציב"})}else{s-=10;why.push({neg:"כנראה מעל התקציב"})}}else s+=10;
     if(p.kids.length||p.kidsOnly){if(x.kids){s+=10;why.push("מתאים לילדים")}else{s-=8;why.push({neg:"פחות מתאים לילדים"})}}else s+=5;
@@ -297,9 +324,24 @@ function links(x,p,t){
   return L;
 }
 
+
+// ---------- seasonal themes ----------
+const SANTA=`<svg class="santa" viewBox="0 0 160 170" aria-hidden="true"><ellipse cx="80" cy="164" rx="52" ry="6" fill="#000" opacity=".18"/><path d="M38 160 C34 112 52 92 80 92 C108 92 126 112 122 160Z" fill="#c8222c"/><rect x="38" y="128" width="84" height="12" fill="#2b1a12"/><rect x="72" y="126" width="16" height="16" rx="3" fill="#f2c14e"/><path d="M38 160h84" stroke="#fff" stroke-width="8" stroke-linecap="round"/><g class="arm"><path d="M114 100 C130 92 138 76 140 62" stroke="#c8222c" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="141" cy="58" r="8" fill="#fff"/></g><path d="M46 104 C34 116 34 132 40 140" stroke="#c8222c" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="80" cy="66" r="24" fill="#f6c9a8"/><path d="M54 70 C56 104 104 104 106 70 C98 80 62 80 54 70Z" fill="#fff"/><ellipse cx="80" cy="76" rx="9" ry="4" fill="#fff"/><circle cx="80" cy="68" r="4" fill="#e88a7a"/><circle cx="71" cy="60" r="2.6" fill="#2b1a12"/><circle cx="89" cy="60" r="2.6" fill="#2b1a12"/><path d="M54 52 C58 22 96 14 112 34 L120 50 L104 44 C96 40 64 42 54 52Z" fill="#c8222c"/><rect x="52" y="44" width="56" height="11" rx="5.5" fill="#fff"/><circle cx="121" cy="51" r="7" fill="#fff"/><g transform="translate(96 4)"><rect width="62" height="24" rx="12" fill="#fff" stroke="#c8222c" stroke-width="2"/><text x="31" y="16.5" text-anchor="middle" font-family="Rubik,sans-serif" font-size="11" font-weight="700" fill="#c8222c">הו הו הו!</text></g></svg>`;
+const SUN=`<svg class="sunfx" viewBox="0 0 220 220"><g>${Array.from({length:12},(_,i)=>`<rect x="106" y="4" width="8" height="34" rx="4" fill="#ffb347" transform="rotate(${i*30} 110 110)"/>`).join("")}</g><circle cx="110" cy="110" r="56" fill="#ffc94a"/><circle cx="96" cy="96" r="30" fill="#ffe08a" opacity=".7"/></svg>`;
+const WAVES=`<svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q75 30 150 60 T300 60 T450 60 T600 60 T750 60 T900 60 T1050 60 T1200 60 V120 H0Z" fill="#29c2c9"/><path d="M0 80 Q75 55 150 80 T300 80 T450 80 T600 80 T750 80 T900 80 T1050 80 T1200 80 V120 H0Z" fill="#0aa3b5"/></svg>`;
+let curTheme="";
+function snow(n){let h="";for(let i=0;i<n;i++){const z=2+Math.random()*5;h+=`<span class="flake" style="left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.5+Math.random()*.5};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></span>`}return h}
+function applyTheme(types){
+  const th=types.includes("christmas")?"xmas":types.includes("ski")?"ski":types.includes("beach")?"beach":"";
+  if(th===curTheme)return;curTheme=th;
+  document.body.classList.remove("t-ski","t-beach","t-xmas");if(th)document.body.classList.add("t-"+th);
+  $("fx").innerHTML=th==="ski"?snow(60):th==="xmas"?snow(45):th==="beach"?SUN+WAVES:"";
+  document.querySelector(".santa")?.remove();
+  if(th==="xmas")document.body.insertAdjacentHTML("beforeend",SANTA);
+}
 let last=null;
 function render(){
-  const p=readPrefs(),r=scoreAll(p),t=r.t;last={p,t};
+  const p=readPrefs(),r=scoreAll(p),t=r.t;last={p,t};applyTheme(p.types);
   let list=r.list;
   if(sortBy==="fav"){const all=scoreAll({...p,scope:"both",maxh:99,direct:false,kidsOnly:false}).list;list=all.filter(o=>favs.includes(o.x.id))}
   list.sort(sortBy==="price"?(a,b)=>a.est-b.est:sortBy==="hours"?(a,b)=>a.x.hours-b.x.hours:(a,b)=>b.s-a.s);
