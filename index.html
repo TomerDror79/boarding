@@ -37,6 +37,7 @@ a{color:var(--seaD)}
 <style>
 .top{background:var(--sea);color:#fff;padding:28px max(5vw,16px) 120px;position:relative;overflow:hidden}
 .top h1{font-size:clamp(32px,5vw,50px)}
+.acct{position:absolute;top:16px;left:max(5vw,16px);z-index:3}
 .brand{display:flex;align-items:center;gap:14px}
 .logo{width:clamp(56px,8vw,72px);height:auto;border-radius:22%;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);flex:none}
 .top .tag{font-family:"Secular One",Rubik,sans-serif;font-size:clamp(18px,2.4vw,22px);color:#ffe1d8;margin-top:4px}
@@ -47,7 +48,7 @@ a{color:var(--seaD)}
 <header class="top">
   <svg viewBox="0 0 560 150" aria-hidden="true"><path d="M10 140 C 150 130, 260 40, 540 20" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/><g transform="translate(528 22) rotate(-12)"><path d="M0 0 l-22 -6 l-4 2 l14 6 l-10 4 l-6 -3 l-3 1 l6 6 l20 -6z" fill="#fff"/></g><circle cx="80" cy="128" r="26" fill="#ff5b3a" opacity=".85"/></svg>
   <div class="wrap">
-    <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"> <defs> <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#13c2bd"/><stop offset=".55" stop-color="#0b8a8f"/><stop offset="1" stop-color="#05545a"/> </linearGradient> <radialGradient id="lg-sun" cx=".5" cy=".5" r=".5"> <stop offset="0" stop-color="#ffb08f"/><stop offset=".6" stop-color="#ff5b3a"/><stop offset="1" stop-color="#ff5b3a" stop-opacity="0"/> </radialGradient> <filter id="lg-sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter> <mask id="lg-notch"> <rect x="-200" y="-120" width="400" height="240" fill="#fff"/> <circle cx="62" cy="-88" r="17" fill="#000"/><circle cx="62" cy="88" r="17" fill="#000"/> </mask> <path id="lg-plane" d="M0,-48 C6,-48 8,-40 8,-30 L8,-8 L46,14 L46,24 L8,12 L8,32 L20,42 L20,50 L0,44 L-20,50 L-20,42 L-8,32 L-8,12 L-46,24 L-46,14 L-8,-8 L-8,-30 C-8,-40 -6,-48 0,-48 Z"/> </defs> <rect width="512" height="512" fill="url(#lg-bg)"/> <circle cx="390" cy="125" r="140" fill="url(#lg-sun)" opacity=".55"/> <circle cx="390" cy="125" r="72" fill="#ff6a45"/><circle cx="372" cy="108" r="40" fill="#ff8c66" opacity=".6"/> <path d="M40 430 C 150 380, 230 420, 330 380 S 470 330, 520 340" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/> <g transform="translate(256 270) rotate(-14)"> <rect x="-160" y="-78" width="320" height="176" rx="26" fill="#022f33" opacity=".45" filter="url(#lg-sh)"/> <g mask="url(#lg-notch)"> <rect x="-160" y="-88" width="320" height="176" rx="26" fill="#fff"/> <path d="M62 -88 H134 A26 26 0 0 1 160 -62 V62 A26 26 0 0 1 134 88 H62 Z" fill="#ff5b3a"/> </g> <line x1="62" y1="-66" x2="62" y2="66" stroke="#0b8a8f" stroke-opacity=".35" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round"/> <use href="#lg-plane" transform="translate(-58 -8) rotate(60) scale(1.15)" fill="#0b8a8f"/> <rect x="-128" y="50" width="70" height="10" rx="5" fill="#0b8a8f" opacity=".3"/> <rect x="-46" y="50" width="44" height="10" rx="5" fill="#0b8a8f" opacity=".3"/> <g fill="#fff"> <rect x="84" y="-50" width="6" height="100" rx="2"/><rect x="96" y="-50" width="3" height="100" rx="1.5"/> <rect x="105" y="-50" width="8" height="100" rx="2"/><rect x="119" y="-50" width="3" height="100" rx="1.5"/> <rect x="128" y="-50" width="5" height="100" rx="2"/> </g> </g> </svg> <h1>בורדינג</h1></div>
+    <div id="acct" class="acct"></div><div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"> <defs> <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#13c2bd"/><stop offset=".55" stop-color="#0b8a8f"/><stop offset="1" stop-color="#05545a"/> </linearGradient> <radialGradient id="lg-sun" cx=".5" cy=".5" r=".5"> <stop offset="0" stop-color="#ffb08f"/><stop offset=".6" stop-color="#ff5b3a"/><stop offset="1" stop-color="#ff5b3a" stop-opacity="0"/> </radialGradient> <filter id="lg-sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter> <mask id="lg-notch"> <rect x="-200" y="-120" width="400" height="240" fill="#fff"/> <circle cx="62" cy="-88" r="17" fill="#000"/><circle cx="62" cy="88" r="17" fill="#000"/> </mask> <path id="lg-plane" d="M0,-48 C6,-48 8,-40 8,-30 L8,-8 L46,14 L46,24 L8,12 L8,32 L20,42 L20,50 L0,44 L-20,50 L-20,42 L-8,32 L-8,12 L-46,24 L-46,14 L-8,-8 L-8,-30 C-8,-40 -6,-48 0,-48 Z"/> </defs> <rect width="512" height="512" fill="url(#lg-bg)"/> <circle cx="390" cy="125" r="140" fill="url(#lg-sun)" opacity=".55"/> <circle cx="390" cy="125" r="72" fill="#ff6a45"/><circle cx="372" cy="108" r="40" fill="#ff8c66" opacity=".6"/> <path d="M40 430 C 150 380, 230 420, 330 380 S 470 330, 520 340" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/> <g transform="translate(256 270) rotate(-14)"> <rect x="-160" y="-78" width="320" height="176" rx="26" fill="#022f33" opacity=".45" filter="url(#lg-sh)"/> <g mask="url(#lg-notch)"> <rect x="-160" y="-88" width="320" height="176" rx="26" fill="#fff"/> <path d="M62 -88 H134 A26 26 0 0 1 160 -62 V62 A26 26 0 0 1 134 88 H62 Z" fill="#ff5b3a"/> </g> <line x1="62" y1="-66" x2="62" y2="66" stroke="#0b8a8f" stroke-opacity=".35" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round"/> <use href="#lg-plane" transform="translate(-58 -8) rotate(60) scale(1.15)" fill="#0b8a8f"/> <rect x="-128" y="50" width="70" height="10" rx="5" fill="#0b8a8f" opacity=".3"/> <rect x="-46" y="50" width="44" height="10" rx="5" fill="#0b8a8f" opacity=".3"/> <g fill="#fff"> <rect x="84" y="-50" width="6" height="100" rx="2"/><rect x="96" y="-50" width="3" height="100" rx="1.5"/> <rect x="105" y="-50" width="8" height="100" rx="2"/><rect x="119" y="-50" width="3" height="100" rx="1.5"/> <rect x="128" y="-50" width="5" height="100" rx="2"/> </g> </g> </svg> <h1>בורדינג</h1></div>
     <div class="tag">האפליקציה שסוגרת לך הכל!</div>
     <p>מגדירים מה רוצים, והסורק מתאים יעדים בארץ ובעולם לטיסות. לכל יעד יש קישורים מוכנים לחיפוש טיסות ולינה לפי התאריכים והנוסעים שלך.</p>
   </div>
@@ -421,7 +422,7 @@ function render(){
 }
 
 $("grid").addEventListener("click",e=>{
-  const f=e.target.closest("[data-fav]");if(f){const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(v=>v!==id):[...favs,id];store.set("bd-favs",favs);render();return}
+  const f=e.target.closest("[data-fav]");if(f){if(window.bdGate&&!window.bdGate("כדי לשמור יעדים במועדפים"))return;const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(v=>v!==id):[...favs,id];store.set("bd-favs",favs);render();window.bdSync?.();return}
   const a=e.target.closest("[data-ai]");if(a)plan(D.find(x=>x.id===a.dataset.ai));
 });
 $("form").addEventListener("submit",e=>{e.preventDefault();store.set("bd-last",readPrefs());render();$("rtitle").scrollIntoView({behavior:"smooth",block:"start"})});
@@ -433,8 +434,8 @@ $("scope").addEventListener("click",()=>{store.set("bd-last",readPrefs());render
 let saved=store.get("bd-saved",[]);
 function label(p){const t=tripDates(p);return`${p.scope==="il"?"בארץ":p.scope==="abroad"?"חו״ל":"ארץ+חו״ל"} · ${MN[t.m-1]} · ${p.adults}+${p.kids.length} · ${p.types.map(k=>TYPES[k]).join("/")||"הכול"}${p.stars?` · ${p.stars}★+`:""}${p.kidsOnly?" · לילדים":""}`}
 function drawSaved(){$("saved").innerHTML=saved.map((s,i)=>`<span class="chip" data-load="${i}" role="button" tabindex="0">${label(s).replace(/</g,"&lt;")}<button type="button" class="x" data-del="${i}" aria-label="מחק">✕</button></span>`).join("")}
-$("save").addEventListener("click",()=>{saved=[readPrefs(),...saved].slice(0,8);store.set("bd-saved",saved);drawSaved();$("save").textContent="נשמר ✓";setTimeout(()=>$("save").textContent="שמור חיפוש",1500)});
-$("saved").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){saved.splice(+d.dataset.del,1);store.set("bd-saved",saved);drawSaved();return}const l=e.target.closest("[data-load]");if(l){applyPrefs(saved[+l.dataset.load]);render()}});
+$("save").addEventListener("click",()=>{if(window.bdGate&&!window.bdGate("כדי לשמור חיפושים"))return;saved=[readPrefs(),...saved].slice(0,8);store.set("bd-saved",saved);drawSaved();window.bdSync?.();$("save").textContent="נשמר ✓";setTimeout(()=>$("save").textContent="שמור חיפוש",1500)});
+$("saved").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){saved.splice(+d.dataset.del,1);store.set("bd-saved",saved);drawSaved();window.bdSync?.();return}const l=e.target.closest("[data-load]");if(l){applyPrefs(saved[+l.dataset.load]);render()}});
 
 // Claude trip planning
 let sample=null,ctl=null;
@@ -463,8 +464,11 @@ $("dClose").addEventListener("click",()=>{ctl?.abort();$("dlg").close()});
 const lp=store.get("bd-last",null);
 if(lp)applyPrefs(lp);else{applyPrefs({scope:"both",types:["beach","family"],month:$("month").value,nights:5,adults:2,budget:4000,maxh:7,stay:"hotel",dmode:"flex",origin:"TLV"})}
 drawSaved();render();
+window.bdApi={get:()=>({favs:[...favs],saved:saved.slice()}),set:(f,sv)=>{favs=f;saved=sv;store.set("bd-favs",favs);store.set("bd-saved",saved);drawSaved();render()}};
+window.dispatchEvent(new Event("bd-ready"));
 }
 </script>
+<script type="module" src="auth.js"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
