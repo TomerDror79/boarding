@@ -127,6 +127,10 @@ label.f input,label.f select{height:44px;border:1px solid var(--line);border-rad
 .card{background:var(--card);border-radius:16px;border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 .hd{display:flex;justify-content:space-between;gap:10px;padding:16px 18px 10px}
 .hd h3{font-size:24px}.hd .cty{font-size:13px;color:var(--mut)}
+.side{display:flex;align-items:flex-start;gap:6px;flex:none}
+.star{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:26px;line-height:1;color:var(--mut);transition:transform .15s}
+.star[aria-pressed=true]{color:#f5a300;border-color:#f5a300;background:light-dark(#fff6df,#2b2614)}
+.star:active{transform:scale(1.2)}
 .score{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:var(--sea)}
 .score.mid{background:#d38b1d}.score.low{background:#8a979a}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px dashed var(--line);margin:0 18px}
@@ -149,7 +153,7 @@ label.f input,label.f select{height:44px;border:1px solid var(--line);border-rad
       <button type="button" data-v="score" aria-pressed="true">לפי התאמה</button>
       <button type="button" data-v="price" aria-pressed="false">לפי מחיר משוער</button>
       <button type="button" data-v="hours" aria-pressed="false">לפי זמן טיסה</button>
-      <button type="button" data-v="fav" aria-pressed="false">מועדפים</button>
+      <button type="button" data-v="fav" aria-pressed="false" id="favTab">★ המועדפים שלי</button>
     </div>
   </div>
   <div class="grid" id="grid"></div>
@@ -297,20 +301,21 @@ let last=null;
 function render(){
   const p=readPrefs(),r=scoreAll(p),t=r.t;last={p,t};
   let list=r.list;
-  if(sortBy==="fav")list=list.filter(o=>favs.includes(o.x.id));
+  if(sortBy==="fav"){const all=scoreAll({...p,scope:"both",maxh:99,direct:false,kidsOnly:false}).list;list=all.filter(o=>favs.includes(o.x.id))}
   list.sort(sortBy==="price"?(a,b)=>a.est-b.est:sortBy==="hours"?(a,b)=>a.x.hours-b.x.hours:(a,b)=>b.s-a.s);
+  $("favTab").textContent=`★ המועדפים שלי${favs.length?` (${favs.length})`:""}`;
   const good=r.list.filter(o=>o.s>=60).length;
   $("count").textContent=good;
   $("when").textContent=`${t.ex?"":"תאריכים לדוגמה: "}${t.d1.split("-").reverse().join(".")} – ${t.d2.split("-").reverse().join(".")} · ${t.n} לילות`;
   $("rtitle").textContent=sortBy==="fav"?"היעדים המועדפים שלך":`${good} יעדים בהתאמה גבוהה`;
-  if(!list.length){$("grid").innerHTML=`<div class="empty">${sortBy==="fav"?"עדיין לא סימנת יעדים כמועדפים. לחץ על ☆ בכרטיס של יעד.":"אין יעדים שעונים על כל התנאים. כדאי להרחיב את משך הטיסה או לבטל את \"טיסות ישירות בלבד\" או \"מתאים גם לילדים\"."}</div>`;return}
+  if(!list.length){$("grid").innerHTML=`<div class="empty">${sortBy==="fav"?"עדיין לא סימנת יעדים כמועדפים. לחץ על הכוכב ☆ בפינת הכרטיס של כל יעד, והוא יישמר כאן.":"אין יעדים שעונים על כל התנאים. כדאי להרחיב את משך הטיסה או לבטל את \"טיסות ישירות בלבד\" או \"מתאים גם לילדים\"."}</div>`;return}
   $("grid").innerHTML=list.map(({x,s,why,est})=>{
     const isIl=x.scope==="il",cls=s>=70?"":s>=50?"mid":"low";
     const tr=isIl?(x.iata?`טיסה ~${x.hours}ש׳ / רכב ~4ש׳`:`~${x.hours} ש׳ ברכב`):`~${x.hours} ש׳${x.direct?" · ישירה":" · עם עצירה"}`;
-    return`<article class="card"><div><div class="hd"><div><h3>${x.he}</h3><div class="cty">${x.cty} · ${x.tags.map(k=>TYPES[k]).join(" · ")}</div></div><div class="score ${cls}" title="ציון התאמה">${s}</div></div>
+    return`<article class="card"><div><div class="hd"><div><h3>${x.he}</h3><div class="cty">${x.cty} · ${x.tags.map(k=>TYPES[k]).join(" · ")}</div></div><div class="side"><button type="button" class="star" data-fav="${x.id}" aria-pressed="${favs.includes(x.id)}" aria-label="${favs.includes(x.id)?"הסר ממועדפים":"הוסף למועדפים"}" title="${favs.includes(x.id)?"הסר ממועדפים":"שמור במועדפים"}">${favs.includes(x.id)?"★":"☆"}</button><div class="score ${cls}" title="ציון התאמה">${s}</div></div></div>
     <div class="facts"><div>${isIl?"דרך":"טיסה"}<b>${tr}</b></div><div>לאדם (הערכה)<b>₪${est.toLocaleString("he-IL")}</b></div><div>עונה מומלצת<b>${x.months==="all"?"כל השנה":x.months.split(",").map(r=>r.split("-").map(m=>MN[m-1].slice(0,3)).join("–")).join(", ")}</b></div></div></div>
     <ul class="why">${why.map(w=>typeof w==="string"?`<li>${w}</li>`:`<li class="neg">${w.neg}</li>`).join("")}</ul>
-    <div class="links">${links(x,p,t).map(([c,n,u])=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}<button type="button" class="ai" data-ai="${x.id}" hidden>תכנון עם Claude</button><button type="button" class="fav" data-fav="${x.id}" aria-pressed="${favs.includes(x.id)}" aria-label="מועדף">${favs.includes(x.id)?"★":"☆"}</button></div></article>`;
+    <div class="links">${links(x,p,t).map(([c,n,u])=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}<button type="button" class="ai" data-ai="${x.id}" hidden>תכנון עם Claude</button></div></article>`;
   }).join("");
   if(sample)document.querySelectorAll("[data-ai]").forEach(b=>b.hidden=false);
 }
