@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בורדינג</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b8a8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="בורדינג">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly travel-agent desk, confident and practical
+   IDEA: a boarding pass — the search form is the ticket, results are stamped passes
+   PICTURE: the ticket form itself, over a sea band with a flight path
+   COLOUR and TYPE: sea teal field, sand ground, sunset coral accent; Secular One + Rubik
+   LAYOUT: band + ticket on top, filters row, result passes in a responsive grid */
+:root{color-scheme:light dark;--bg:light-dark(#f5f0e6,#0e1b20);--ink:light-dark(#10262d,#ecf2f1);--mut:light-dark(#5b6f74,#9db1b4);--card:light-dark(#fff,#15262c);--line:light-dark(#e2dccf,#25393f);--sea:#0b8a8f;--seaD:light-dark(#076a6e,#0b8a8f);--sun:#ff5b3a;--chip:light-dark(#eef6f5,#1b3238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--seaD)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);color:#fff;padding:28px max(5vw,16px) 120px;position:relative;overflow:hidden}
+.top h1{font-size:clamp(32px,5vw,50px)}
+.top .tag{font-family:"Secular One",Rubik,sans-serif;font-size:clamp(18px,2.4vw,22px);color:#ffe1d8;margin-top:4px}
+.top p{margin:6px 0 0;opacity:.9;max-width:60ch}
+.top svg{position:absolute;inset-inline-start:0;bottom:0;width:min(560px,70%);height:150px;opacity:.55;pointer-events:none}
+.wrap{max-width:1240px;margin:0 auto}
+</style>
+<header class="top">
+  <svg viewBox="0 0 560 150" aria-hidden="true"><path d="M10 140 C 150 130, 260 40, 540 20" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/><g transform="translate(528 22) rotate(-12)"><path d="M0 0 l-22 -6 l-4 2 l14 6 l-10 4 l-6 -3 l-3 1 l6 6 l20 -6z" fill="#fff"/></g><circle cx="80" cy="128" r="26" fill="#ff5b3a" opacity=".85"/></svg>
+  <div class="wrap">
+    <h1>בורדינג</h1>
+    <div class="tag">האפליקציה שסוגרת לך הכל!</div>
+    <p>מגדירים מה רוצים, והסורק מתאים יעדים בארץ ובעולם לטיסות. לכל יעד יש קישורים מוכנים לחיפוש טיסות ולינה לפי התאריכים והנוסעים שלך.</p>
+  </div>
+</header>
+
+<style>
+.ticket{max-width:1240px;margin:-96px auto 0;padding:0 max(5vw,16px);position:relative}
+.pass{background:var(--card);border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);display:grid;grid-template-columns:minmax(0,1fr) 230px;overflow:hidden}
+.main{padding:22px 24px;display:grid;gap:16px}
+.stub{border-inline-start:2px dashed var(--line);padding:22px 20px;display:flex;flex-direction:column;gap:12px;justify-content:space-between;position:relative;background:light-dark(#fbf8f2,#132328)}
+.stub::before,.stub::after{content:"";position:absolute;inset-inline-start:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.stub::before{top:-12px}.stub::after{bottom:-12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+label.f input,label.f select{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip)}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.lbl{font-size:13px;color:var(--mut);margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--sea)}
+.go{height:52px;border:0;border-radius:12px;background:var(--sun);color:#fff;font-weight:700;font-size:18px}
+.ghost{min-height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;padding:0 12px}
+.big{font-family:"Secular One";font-size:40px;line-height:1;color:var(--seaD)}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.pass{grid-template-columns:1fr}.stub{border-inline-start:0;border-top:2px dashed var(--line)}.stub::before,.stub::after{display:none}}
+</style>
+<section class="ticket">
+<form class="pass" id="form" autocomplete="off">
+  <div class="main">
+    <div>
+      <div class="lbl">לאן?</div>
+      <div class="seg" id="scope">
+        <button type="button" data-v="both" aria-pressed="true">ארץ וחו״ל</button>
+        <button type="button" data-v="abroad" aria-pressed="false">חו״ל</button>
+        <button type="button" data-v="il" aria-pressed="false">בארץ</button>
+      </div>
+    </div>
+    <div class="row">
+      <label class="f">המראה מ־<select id="origin"><option value="TLV">נתב״ג (TLV)</option><option value="HFA">חיפה (HFA)</option><option value="ETM">רמון (ETM)</option></select></label>
+      <label class="f">סוג תאריכים<select id="dmode"><option value="flex">גמיש: חודש + לילות</option><option value="exact">תאריכים מדויקים</option></select></label>
+      <label class="f" id="fMonth">חודש<select id="month"></select></label>
+      <label class="f" id="fNights">לילות<input id="nights" type="number" min="1" max="30" value="5"></label>
+      <label class="f" id="fD1" hidden>יציאה<input id="d1" type="date"></label>
+      <label class="f" id="fD2" hidden>חזרה<input id="d2" type="date"></label>
+    </div>
+    <div class="row">
+      <label class="f">מבוגרים<input id="adults" type="number" min="1" max="9" value="2"></label>
+      <label class="f">גילאי ילדים (בפסיקים)<input id="kids" type="text" inputmode="numeric" placeholder="למשל 10,7,4"></label>
+      <label class="f">תקציב לאדם (₪, הכול כלול)<input id="budget" type="number" min="0" step="250" value="4000"></label>
+      <label class="f">משך טיסה מקסימלי<select id="maxh"><option value="3">עד 3 שעות</option><option value="5">עד 5 שעות</option><option value="7" selected>עד 7 שעות</option><option value="99">לא משנה</option></select></label>
+    </div>
+    <div>
+      <div class="lbl">איזו חופשה? (אפשר כמה)</div>
+      <div class="seg" id="types"></div>
+    </div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="direct"> טיסות ישירות בלבד</label>
+      <label class="chk"><input type="checkbox" id="kidsOnly"> מתאים גם לילדים</label>
+      <label class="f">דירוג מלון<select id="stars"><option value="0">לא משנה</option><option value="3">3 כוכבים ומעלה</option><option value="4">4 כוכבים ומעלה</option><option value="5">5 כוכבים</option></select></label>
+      <label class="f">לינה<select id="stay"><option value="hotel">מלון</option><option value="apt">דירה / Airbnb</option><option value="resort">ריזורט / הכול כלול</option></select></label>
+    </div>
+  </div>
+  <div class="stub">
+    <div><div class="small">יעדים מתאימים</div><div class="big" id="count">–</div><div class="small" id="when"></div></div>
+    <button class="go" type="submit">סרוק חופשות</button>
+    <button class="ghost" type="button" id="save">שמור חיפוש</button>
+  </div>
+</form>
+</section>
+
+<style>
+.res{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 56px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bar h2{font-size:32px}
+.saved{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.saved .chip{flex:none;display:flex;align-items:center;gap:8px}
+.saved .x{border:0;background:none;color:inherit;opacity:.6;padding:0 2px;min-height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.hd{display:flex;justify-content:space-between;gap:10px;padding:16px 18px 10px}
+.hd h3{font-size:24px}.hd .cty{font-size:13px;color:var(--mut)}
+.score{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:var(--sea)}
+.score.mid{background:#d38b1d}.score.low{background:#8a979a}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px dashed var(--line);margin:0 18px}
+.facts div{padding:8px 0;font-size:13px;color:var(--mut)}.facts b{display:block;color:var(--ink);font-size:15px;white-space:nowrap}
+.why{padding:10px 18px;font-size:14px;margin:0;list-style:none;display:grid;gap:3px}
+.why li::before{content:"✓ ";color:var(--sea);font-weight:700}.why li.neg::before{content:"! ";color:var(--sun)}
+.links{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 16px;border-top:1px solid var(--line)}
+.links a,.links button{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--bg);font-size:14px}
+.links a.fl{background:var(--sea);color:#fff;border-color:var(--sea)}
+.links .ai{background:var(--sun);border-color:var(--sun);color:#fff}
+.links .fav[aria-pressed=true]{color:var(--sun);border-color:var(--sun)}
+.note{font-size:13px;color:var(--mut);margin-top:18px;max-width:80ch}
+.empty{padding:40px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:16px}
+</style>
+<main class="res">
+  <div class="saved" id="saved"></div>
+  <div class="bar">
+    <h2 id="rtitle">יעדים שמתאימים לך</h2>
+    <div class="seg" id="sort">
+      <button type="button" data-v="score" aria-pressed="true">לפי התאמה</button>
+      <button type="button" data-v="price" aria-pressed="false">לפי מחיר משוער</button>
+      <button type="button" data-v="hours" aria-pressed="false">לפי זמן טיסה</button>
+      <button type="button" data-v="fav" aria-pressed="false">מועדפים</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">המחירים המשוערים (טיסה הלוך־חזור + לינה) הם הערכה גסה לפי רמת מחירים טיפוסית, ואינם מחירים חיים. המחיר האמיתי מופיע אחרי לחיצה על "טיסות" ו"לינה", שפותחים חיפוש עם התאריכים והנוסעים שלך ב־Google Flights, Skyscanner, Kayak, Booking ו־Airbnb. זמני הטיסה משוערים, ו"ישירה" מציין שבדרך כלל יש קו ישיר (חלק מהקווים עונתיים).</p>
+</main>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(720px,94vw);max-height:86vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,20,25,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--sea);color:#fff;position:sticky;top:0}
+.dh h3{font-size:24px}.dh button{background:none;border:1px solid #fff8;color:#fff;border-radius:10px;min-height:40px;padding:0 12px}
+#aiOut{padding:18px 22px 24px;white-space:pre-wrap;font-size:16px;line-height:1.7}
+</style>
+<dialog id="dlg"><div class="dh"><h3 id="dTitle">תכנון עם Claude</h3><button type="button" id="dClose">סגירה</button></div><div id="aiOut"></div></dialog>
+
+<script>
+{
+const TYPES={beach:"חוף וים",city:"עיר",nature:"טבע",food:"אוכל",culture:"תרבות והיסטוריה",romantic:"רומנטי",family:"משפחות וילדים",adventure:"הרפתקאות",shopping:"שופינג",ski:"סקי"};
+// id, he, en(search), iata, country, scope, hours, direct, tags, months, cost, flight ₪ est, night ₪ est(room), kids-friendly
+const RAW=`eilat|אילת|Eilat|ETM|ישראל|il|1|1|beach,family,adventure|10-5|2|450|750|1
+galil|גליל עליון|Upper Galilee||ישראל|il|2.5|1|nature,romantic,food,family|3-11|2|0|900|1
+golan|רמת הגולן|Golan Heights||ישראל|il|3|1|nature,adventure,romantic,food|3-11|2|0|850|1
+kineret|כנרת|Sea of Galilee||ישראל|il|2|1|beach,nature,family|4-10|2|0|800|1
+deadsea|ים המלח|Dead Sea||ישראל|il|1.5|1|romantic,nature,family|10-5|3|0|1200|1
+jlm|ירושלים|Jerusalem||ישראל|il|1|1|culture,food,city|all|2|0|800|1
+tlv|תל אביב|Tel Aviv||ישראל|il|0.5|1|city,food,beach,shopping|all|3|0|1000|1
+ramon|מצפה רמון|Mitzpe Ramon||ישראל|il|2.5|1|nature,adventure,romantic|10-4|2|0|900|1
+wgalil|גליל מערבי|Western Galilee||ישראל|il|2|1|beach,nature,food,romantic|4-10|2|0|850|1
+caesarea|קיסריה וזכרון|Zikhron Ya'akov||ישראל|il|1|1|culture,food,beach,romantic|all|2|0|950|1
+athens|אתונה|Athens|ATH|יוון|abroad|2|1|city,culture,food,beach|3-11|2|900|550|1
+rhodes|רודוס|Rhodes|RHO|יוון|abroad|1.7|1|beach,family,romantic|5-10|2|950|600|1
+crete|כרתים|Crete|HER|יוון|abroad|2|1|beach,nature,family,food|5-10|2|1000|600|1
+thess|סלוניקי|Thessaloniki|SKG|יוון|abroad|2.3|1|city,food,beach|4-10|1|850|450|1
+larnaca|לרנקה|Larnaca|LCA|קפריסין|abroad|0.8|1|beach,family|4-11|1|650|500|1
+paphos|פאפוס|Paphos|PFO|קפריסין|abroad|0.9|1|beach,romantic,nature,family|4-11|2|700|600|1
+rome|רומא|Rome|FCO|איטליה|abroad|3.5|1|city,culture,food,romantic|3-6,9-11|2|1200|750|1
+milan|מילאנו ואגם קומו|Lake Como|MXP|איטליה|abroad|4|1|city,shopping,romantic,nature|4-10|3|1200|850|0
+naples|נאפולי וחוף אמלפי|Amalfi Coast|NAP|איטליה|abroad|3.5|1|beach,food,romantic|5-10|2|1200|800|0
+barcelona|ברצלונה|Barcelona|BCN|ספרד|abroad|4.5|1|city,beach,food,culture|4-10|2|1300|750|1
+madrid|מדריד|Madrid|MAD|ספרד|abroad|5|1|city,culture,food,shopping|3-6,9-11|2|1400|650|1
+lisbon|ליסבון|Lisbon|LIS|פורטוגל|abroad|5.5|1|city,food,beach,culture|3-10|2|1500|650|1
+paris|פריז|Paris|CDG|צרפת|abroad|4.8|1|city,culture,romantic,food,shopping|all|3|1400|950|1
+nice|ניס והריביירה|Nice|NCE|צרפת|abroad|4.3|1|beach,romantic,food|5-10|3|1400|900|0
+london|לונדון|London|LHR|בריטניה|abroad|5.3|1|city,culture,shopping|all|3|1500|1000|1
+amsterdam|אמסטרדם|Amsterdam|AMS|הולנד|abroad|4.8|1|city,culture|4-9|3|1400|900|1
+prague|פראג|Prague|PRG|צ׳כיה|abroad|4|1|city,culture,food,romantic|all|1|1000|500|1
+budapest|בודפשט|Budapest|BUD|הונגריה|abroad|3.3|1|city,culture,food|all|1|900|450|1
+vienna|וינה|Vienna|VIE|אוסטריה|abroad|3.7|1|city,culture,food|all|2|1100|700|1
+berlin|ברלין|Berlin|BER|גרמניה|abroad|4.3|1|city,culture,food|4-10|2|1100|650|0
+batumi|בטומי|Batumi|BUS|גאורגיה|abroad|2.5|1|beach,family,food|6-9|1|1000|400|1
+tbilisi|טביליסי|Tbilisi|TBS|גאורגיה|abroad|2.7|1|nature,food,adventure,city|4-10|1|1000|400|1
+bansko|בנסקו (סקי)|Bansko|SOF|בולגריה|abroad|2.5|1|ski,family|12-3|1|1000|550|1
+alps|האלפים הצרפתיים (סקי)|French Alps|GVA|צרפת|abroad|4.5|1|ski,nature,romantic|12-4|3|1400|1300|1
+dubrovnik|דוברובניק|Dubrovnik|DBV|קרואטיה|abroad|3|1|beach,culture,romantic|5-10|2|1200|800|0
+tivat|מונטנגרו|Kotor|TIV|מונטנגרו|abroad|3|1|beach,nature,romantic|5-10|1|1100|550|1
+marrakech|מרקש|Marrakech|RAK|מרוקו|abroad|5.5|1|culture,food,adventure,shopping|3-5,9-11|2|1600|500|1
+dubai|דובאי|Dubai|DXB|איחוד האמירויות|abroad|3.3|1|city,shopping,beach,family|10-4|3|1300|900|1
+abudhabi|אבו דאבי|Abu Dhabi|AUH|איחוד האמירויות|abroad|3.3|1|family,beach,city|10-4|3|1300|850|1
+zanzibar|זנזיבר|Zanzibar|ZNZ|טנזניה|abroad|5.5|1|beach,romantic,adventure|6-10,1-2|2|2500|650|0
+seychelles|סיישל|Seychelles|SEZ|סיישל|abroad|6|1|beach,romantic,nature|4-5,10-11|3|3200|1300|0
+bangkok|בנגקוק|Bangkok|BKK|תאילנד|abroad|11|1|city,food,culture,shopping|11-3|2|3200|400|1
+phuket|פוקט|Phuket|HKT|תאילנד|abroad|12|0|beach,family,adventure|11-4|2|3600|500|1
+tokyo|טוקיו|Tokyo|HND|יפן|abroad|13|0|city,culture,food|3-5,10-11|3|4200|900|1
+nyc|ניו יורק|New York|JFK|ארה״ב|abroad|11.5|1|city,shopping,culture,food|all|3|3500|1300|1`;
+const D=RAW.trim().split("\n").map(l=>{const a=l.split("|");return{id:a[0],he:a[1],en:a[2],iata:a[3],cty:a[4],scope:a[5],hours:+a[6],direct:a[7]==="1",tags:a[8].split(","),months:a[9],cost:+a[10],fl:+a[11],night:+a[12],kids:a[13]==="1"}});
+const MN=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=store.get("bd-favs",[]),sortBy="score";
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=new Date();today.setHours(0,0,0,0);
+
+// month options: next 12 months
+$("month").innerHTML=Array.from({length:12},(_,i)=>{const d=new Date(today.getFullYear(),today.getMonth()+i,1);return`<option value="${d.getFullYear()}-${d.getMonth()+1}">${MN[d.getMonth()]} ${d.getFullYear()}</option>`}).join("");
+$("types").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="false">${v}</button>`).join("");
+
+function segSingle(el,cb){el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb&&cb(b.dataset.v)})}
+segSingle($("scope"));
+segSingle($("sort"),v=>{sortBy=v;render()});
+$("types").addEventListener("click",e=>{const b=e.target.closest("button");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
+$("dmode").addEventListener("change",syncMode);
+function syncMode(){const ex=$("dmode").value==="exact";$("fD1").hidden=$("fD2").hidden=!ex;$("fMonth").hidden=$("fNights").hidden=ex}
+
+function readPrefs(){
+  return{scope:$("scope").querySelector("[aria-pressed=true]").dataset.v,origin:$("origin").value,dmode:$("dmode").value,month:$("month").value,nights:Math.max(1,+$("nights").value||5),d1:$("d1").value,d2:$("d2").value,adults:Math.max(1,+$("adults").value||1),kids:$("kids").value.split(/[,\s]+/).map(Number).filter(n=>n>=0&&n<18&&!isNaN(n)&&String(n)!==""),kidsRaw:$("kids").value,budget:+$("budget").value||0,maxh:+$("maxh").value,types:[...$("types").querySelectorAll("[aria-pressed=true]")].map(b=>b.dataset.v),direct:$("direct").checked,kidsOnly:$("kidsOnly").checked,stars:+$("stars").value,stay:$("stay").value};
+}
+function applyPrefs(p){
+  $("scope").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===p.scope));
+  ["origin","dmode","nights","d1","d2","adults","budget","maxh","stay","stars"].forEach(k=>{if(p[k]!==undefined)$(k).value=p[k]});
+  if([...$("month").options].some(o=>o.value===p.month))$("month").value=p.month;
+  $("kids").value=p.kidsRaw||"";$("direct").checked=!!p.direct;$("kidsOnly").checked=!!p.kidsOnly;
+  $("types").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(p.types||[]).includes(b.dataset.v)));
+  syncMode();
+}
+// trip dates: exact, or first Thursday of the chosen month (example dates)
+function tripDates(p){
+  if(p.dmode==="exact"&&p.d1&&p.d2&&p.d2>p.d1){const n=Math.round((parseD(p.d2)-parseD(p.d1))/864e5);return{d1:p.d1,d2:p.d2,n,m:parseD(p.d1).getMonth()+1,ex:true}}
+  const[y,m]=p.month.split("-").map(Number);let d=new Date(y,m-1,1);while(d.getDay()!==4)d.setDate(d.getDate()+1);if(d<today){d=new Date(today);d.setDate(d.getDate()+7)}
+  const e=new Date(d);e.setDate(e.getDate()+p.nights);return{d1:ymd(d),d2:ymd(e),n:p.nights,m,ex:false};
+}
+function inSeason(spec,m){if(spec==="all")return true;return spec.split(",").some(r=>{const[a,b]=r.split("-").map(Number);return a<=b?m>=a&&m<=b:m>=a||m<=b})}
+function estimate(x,p,t){const pax=p.adults+p.kids.length,rooms=Math.ceil(pax/4),mult=(p.stay==="resort"?1.5:p.stay==="apt"?0.85:1)*({0:1,3:0.85,4:1.1,5:1.7}[p.stars]||1);const tot=x.fl*pax+x.night*mult*t.n*rooms;return Math.round(tot/pax/50)*50}
+
+function scoreAll(p){
+  const t=tripDates(p),out=[];
+  for(const x of D){
+    if(p.scope!=="both"&&x.scope!==p.scope)continue;
+    if(p.kidsOnly&&!x.kids)continue;
+    if(x.scope==="abroad"){if(x.hours>p.maxh)continue;if(p.direct&&!x.direct)continue}
+    const why=[];let s=0;
+    if(p.types.length){const hit=p.types.filter(k=>x.tags.includes(k));s+=50*hit.length/p.types.length;if(hit.length)why.push("מתאים ל: "+hit.map(k=>TYPES[k]).join(", "));else why.push({neg:"לא מתאים לסוג החופשה שבחרת"})}else s+=30;
+    if(inSeason(x.months,t.m)){s+=25;why.push(`עונה טובה ב${MN[t.m-1]}`)}else{s+=3;why.push({neg:`${MN[t.m-1]} לא העונה המומלצת`})}
+    const est=estimate(x,p,t);
+    if(p.budget){if(est<=p.budget){s+=15;why.push("בתוך התקציב (הערכה)")}else if(est<=p.budget*1.25){s+=5;why.push({neg:"מעט מעל התקציב"})}else{s-=10;why.push({neg:"כנראה מעל התקציב"})}}else s+=10;
+    if(p.kids.length||p.kidsOnly){if(x.kids){s+=10;why.push("מתאים לילדים")}else{s-=8;why.push({neg:"פחות מתאים לילדים"})}}else s+=5;
+    if(x.scope==="abroad"&&x.hours<=3)s+=3;
+    out.push({x,s:Math.max(0,Math.min(100,Math.round(s))),why,est});
+  }
+  return{list:out,t};
+}
+
+const enc=encodeURIComponent;
+function links(x,p,t){
+  const L=[],pax=p.adults+p.kids.length,ages=p.kids;
+  if(x.iata&&x.iata!==p.origin){
+    const yy=s=>s.slice(2).replace(/-/g,"");
+    L.push(["fl","Google Flights",`https://www.google.com/travel/flights?hl=iw&q=${enc(`Flights from ${p.origin} to ${x.iata} on ${t.d1} through ${t.d2}`)}`]);
+    L.push(["","Skyscanner",`https://www.skyscanner.co.il/transport/flights/${p.origin.toLowerCase()}/${x.iata.toLowerCase()}/${yy(t.d1)}/${yy(t.d2)}/?adultsv2=${p.adults}${ages.length?"&childrenv2="+enc(ages.join("|")):""}&cabinclass=economy${p.direct?"&preferdirects=true":""}`]);
+    L.push(["","Kayak",`https://www.kayak.co.il/flights/${p.origin}-${x.iata}/${t.d1}/${t.d2}/${p.adults}adults${ages.length?"/children-"+ages.join("-"):""}?sort=bestflight_a${p.direct?"&fs=stops=0":""}`]);
+  }
+  const place=x.scope==="il"?x.he:x.en;
+  const ageQ=ages.map(a=>"&age="+a).join("");
+  const nf=[];if(p.stars)for(let k=p.stars;k<=5;k++)nf.push("class="+k);if(p.kidsOnly||ages.length)nf.push("hotelfacility=28");
+  L.push(["","Booking",`https://www.booking.com/searchresults.he.html?ss=${enc(place)}&checkin=${t.d1}&checkout=${t.d2}&group_adults=${p.adults}&group_children=${ages.length}${ageQ}&no_rooms=${Math.ceil(pax/4)}${nf.length?"&nflt="+enc(nf.join(";")):""}`]);
+  if(x.scope==="il")L.push(["","צימרים",`https://www.google.com/search?q=${enc("צימרים "+x.he)}`]);
+  else L.push(["","Airbnb",`https://www.airbnb.com/s/${enc(x.en)}/homes?checkin=${t.d1}&checkout=${t.d2}&adults=${p.adults}&children=${ages.length}`]);
+  L.push(["","אטרקציות",`https://www.google.com/maps/search/${enc((x.scope==="il"?"אטרקציות ":"things to do in ")+place)}`]);
+  return L;
+}
+
+let last=null;
+function render(){
+  const p=readPrefs(),r=scoreAll(p),t=r.t;last={p,t};
+  let list=r.list;
+  if(sortBy==="fav")list=list.filter(o=>favs.includes(o.x.id));
+  list.sort(sortBy==="price"?(a,b)=>a.est-b.est:sortBy==="hours"?(a,b)=>a.x.hours-b.x.hours:(a,b)=>b.s-a.s);
+  const good=r.list.filter(o=>o.s>=60).length;
+  $("count").textContent=good;
+  $("when").textContent=`${t.ex?"":"תאריכים לדוגמה: "}${t.d1.split("-").reverse().join(".")} – ${t.d2.split("-").reverse().join(".")} · ${t.n} לילות`;
+  $("rtitle").textContent=sortBy==="fav"?"היעדים המועדפים שלך":`${good} יעדים בהתאמה גבוהה`;
+  if(!list.length){$("grid").innerHTML=`<div class="empty">${sortBy==="fav"?"עדיין לא סימנת יעדים כמועדפים. לחץ על ☆ בכרטיס של יעד.":"אין יעדים שעונים על כל התנאים. כדאי להרחיב את משך הטיסה או לבטל את \"טיסות ישירות בלבד\" או \"מתאים גם לילדים\"."}</div>`;return}
+  $("grid").innerHTML=list.map(({x,s,why,est})=>{
+    const isIl=x.scope==="il",cls=s>=70?"":s>=50?"mid":"low";
+    const tr=isIl?(x.iata?`טיסה ~${x.hours}ש׳ / רכב ~4ש׳`:`~${x.hours} ש׳ ברכב`):`~${x.hours} ש׳${x.direct?" · ישירה":" · עם עצירה"}`;
+    return`<article class="card"><div><div class="hd"><div><h3>${x.he}</h3><div class="cty">${x.cty} · ${x.tags.map(k=>TYPES[k]).join(" · ")}</div></div><div class="score ${cls}" title="ציון התאמה">${s}</div></div>
+    <div class="facts"><div>${isIl?"דרך":"טיסה"}<b>${tr}</b></div><div>לאדם (הערכה)<b>₪${est.toLocaleString("he-IL")}</b></div><div>עונה מומלצת<b>${x.months==="all"?"כל השנה":x.months.split(",").map(r=>r.split("-").map(m=>MN[m-1].slice(0,3)).join("–")).join(", ")}</b></div></div></div>
+    <ul class="why">${why.map(w=>typeof w==="string"?`<li>${w}</li>`:`<li class="neg">${w.neg}</li>`).join("")}</ul>
+    <div class="links">${links(x,p,t).map(([c,n,u])=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}<button type="button" class="ai" data-ai="${x.id}" hidden>תכנון עם Claude</button><button type="button" class="fav" data-fav="${x.id}" aria-pressed="${favs.includes(x.id)}" aria-label="מועדף">${favs.includes(x.id)?"★":"☆"}</button></div></article>`;
+  }).join("");
+  if(sample)document.querySelectorAll("[data-ai]").forEach(b=>b.hidden=false);
+}
+
+$("grid").addEventListener("click",e=>{
+  const f=e.target.closest("[data-fav]");if(f){const id=f.dataset.fav;favs=favs.includes(id)?favs.filter(v=>v!==id):[...favs,id];store.set("bd-favs",favs);render();return}
+  const a=e.target.closest("[data-ai]");if(a)plan(D.find(x=>x.id===a.dataset.ai));
+});
+$("form").addEventListener("submit",e=>{e.preventDefault();store.set("bd-last",readPrefs());render();$("rtitle").scrollIntoView({behavior:"smooth",block:"start"})});
+$("form").addEventListener("change",()=>{store.set("bd-last",readPrefs());render()});
+$("types").addEventListener("click",()=>{store.set("bd-last",readPrefs());render()});
+$("scope").addEventListener("click",()=>{store.set("bd-last",readPrefs());render()});
+
+// saved searches
+let saved=store.get("bd-saved",[]);
+function label(p){const t=tripDates(p);return`${p.scope==="il"?"בארץ":p.scope==="abroad"?"חו״ל":"ארץ+חו״ל"} · ${MN[t.m-1]} · ${p.adults}+${p.kids.length} · ${p.types.map(k=>TYPES[k]).join("/")||"הכול"}${p.stars?` · ${p.stars}★+`:""}${p.kidsOnly?" · לילדים":""}`}
+function drawSaved(){$("saved").innerHTML=saved.map((s,i)=>`<span class="chip" data-load="${i}" role="button" tabindex="0">${label(s).replace(/</g,"&lt;")}<button type="button" class="x" data-del="${i}" aria-label="מחק">✕</button></span>`).join("")}
+$("save").addEventListener("click",()=>{saved=[readPrefs(),...saved].slice(0,8);store.set("bd-saved",saved);drawSaved();$("save").textContent="נשמר ✓";setTimeout(()=>$("save").textContent="שמור חיפוש",1500)});
+$("saved").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){saved.splice(+d.dataset.del,1);store.set("bd-saved",saved);drawSaved();return}const l=e.target.closest("[data-load]");if(l){applyPrefs(saved[+l.dataset.load]);render()}});
+
+// Claude trip planning
+let sample=null,ctl=null;
+(async()=>{try{sample=await window.claude?.use?.("sample")}catch(e){sample=null}if(sample)document.querySelectorAll("[data-ai]").forEach(b=>b.hidden=false)})();
+async function plan(x){
+  if(!sample||!last)return;
+  const{p,t}=last,out=$("aiOut");$("dTitle").textContent="תכנון חופשה: "+x.he;out.textContent="חושב…";$("dlg").showModal();
+  ctl?.abort();ctl=new AbortController();
+  const prompt=`אתה סוכן נסיעות ישראלי. כתוב בעברית בלבד, בטקסט פשוט (בלי Markdown, בלי כוכביות או סולמיות), עם כותרות קצרות בשורה נפרדת.
+יעד: ${x.he} (${x.en}, ${x.cty}). ${x.scope==="il"?"חופשה בישראל.":`טיסה מ-${p.origin} ל-${x.iata}.`}
+תאריכים: ${t.d1} עד ${t.d2} (${t.n} לילות)${t.ex?"":" — תאריכים גמישים בתוך החודש"}.
+נוסעים: ${p.adults} מבוגרים${p.kids.length?`, ילדים בגילאים ${p.kids.join(", ")}`:""}.
+סוג חופשה מועדף: ${p.types.map(k=>TYPES[k]).join(", ")||"לא צוין"}. לינה מועדפת: ${{hotel:"מלון",apt:"דירה",resort:"ריזורט הכול כלול"}[p.stay]}${p.stars?`, ${p.stars} כוכבים ומעלה`:""}${p.kidsOnly?". חשוב שהיעד והלינה יתאימו לילדים":""}. תקציב לאדם: ₪${p.budget||"לא צוין"}${p.direct?". טיסות ישירות בלבד":""}.
+כתוב:
+1. למה היעד מתאים (2-3 משפטים), וגם מה כדאי לדעת על מזג האוויר בתאריכים האלה.
+2. ${x.scope==="il"?"איך מגיעים ומה זמן הנסיעה":"טיסות: אילו חברות טסות בדרך כלל מישראל ליעד, ישיר או עם עצירה, משך הטיסה, ומתי הכי זול. ציין שהמידע צריך אימות מול אתרי הטיסות"}.
+3. איפה לישון: 2-3 אזורים מומלצים וסוג לינה שמתאים להעדפות.
+4. תוכנית יום אחר יום, קצרה (שורה או שתיים לכל יום), עם המקומות הכי מתאימים להעדפות${p.kids.length?" ולגילאי הילדים":""}.
+5. טיפ אחד לחיסכון.
+אל תמציא מחירים מדויקים. מותר לכתוב טווחים משוערים ולציין שזו הערכה.`;
+  try{await sample(prompt,{signal:ctl.signal,modelTier:"default",onText:({text})=>{out.textContent=text}})}
+  catch(e){if(e?.name==="AbortError")return;out.textContent=e?.code==="rate_limited"?"יותר מדי בקשות כרגע. נסה שוב בעוד דקה.":e?.code==="not_granted"?"לא ניתנה הרשאה לפנות ל-Claude מהעמוד הזה.":"משהו השתבש. נסה שוב."+(e?.text?"\n\n"+e.text:"")}
+}
+$("dClose").addEventListener("click",()=>{ctl?.abort();$("dlg").close()});
+
+const lp=store.get("bd-last",null);
+if(lp)applyPrefs(lp);else{applyPrefs({scope:"both",types:["beach","family"],month:$("month").value,nights:5,adults:2,budget:4000,maxh:7,stay:"hotel",dmode:"flex",origin:"TLV"})}
+drawSaved();render();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
